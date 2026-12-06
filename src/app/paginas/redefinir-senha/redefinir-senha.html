@@ -1,0 +1,46 @@
+<section class="recuperacao">
+  <p class="sobretitulo">Segurança da conta</p>
+  <h1>Crie uma nova senha</h1>
+  <p class="descricao-recuperacao">
+    Escolha uma senha com pelo menos oito caracteres.
+  </p>
+
+  <form class="cartao-formulario" [formGroup]="formulario" (ngSubmit)="redefinir()" novalidate>
+    <label class="campo">
+      <span>Nova senha</span>
+      <input
+        type="password"
+        autocomplete="new-password"
+        formControlName="senha"
+        minlength="8"
+      />
+      @if (formulario.controls.senha.touched && formulario.controls.senha.hasError('minlength')) {
+        <small class="erro-validacao" role="alert">A senha deve ter ao menos 8 caracteres.</small>
+      }
+    </label>
+    <label class="campo">
+      <span>Confirme a nova senha</span>
+      <input
+        type="password"
+        autocomplete="new-password"
+        formControlName="confirmarSenha"
+      />
+      @if (formulario.controls.confirmarSenha.touched && formulario.hasError('senhasDiferentes')) {
+        <small class="erro-validacao" role="alert">As senhas precisam ser iguais.</small>
+      }
+    </label>
+    <button class="botao botao-destaque botao-largo" type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Salvando...' : 'Redefinir senha' }}
+    </button>
+    @if (mensagem()) {
+      <p class="aviso-formulario" role="status">{{ mensagem() }}</p>
+    }
+    @if (erro()) {
+      <p class="aviso-formulario" role="alert">{{ erro() }}</p>
+    }
+  </form>
+
+  <div class="acoes-recuperacao">
+    <a class="botao botao-contorno" routerLink="/entrar">Voltar para entrar</a>
+  </div>
+</section>

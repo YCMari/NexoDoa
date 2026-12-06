@@ -1,0 +1,113 @@
+<div class="faixa-cabecalho">
+  <header class="cabecalho">
+    <app-marca />
+
+    <nav class="navegacao" aria-label="Navegação principal">
+      <a routerLink="/doacoes" routerLinkActive="ativo" ariaCurrentWhenActive="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 8.5 5 5h14l2 3.5v10H3v-10Zm0 0h18m-13 0a4 4 0 0 0 8 0M8 13h8" />
+        </svg>
+        Catálogo
+      </a>
+      <a routerLink="/publicar" routerLinkActive="ativo">Publicar doação</a>
+      <a routerLink="/minhas-doacoes" routerLinkActive="ativo">Minhas doações</a>
+      <a routerLink="/painel" routerLinkActive="ativo">Painel</a>
+      @if (autenticacao.usuario()) {
+        <button class="botao botao-contorno" type="button" (click)="sair()">Encerrar sessão</button>
+      } @else {
+        <a class="link-acesso" routerLink="/entrar" routerLinkActive="ativo">Entrar</a>
+        <a class="botao botao-destaque" routerLink="/cadastro" routerLinkActive="ativo">
+          Criar conta
+        </a>
+      }
+    </nav>
+
+    <details class="menu-conta">
+      <summary aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </summary>
+      <nav class="menu-lista" aria-label="Menu do visitante">
+        <div class="menu-perfil">
+          <span class="avatar-visitante" aria-hidden="true">
+            {{ autenticacao.usuario()?.nome?.charAt(0) ?? 'V' }}
+          </span>
+          <span>
+            <strong>{{ autenticacao.usuario()?.nome ?? 'Visitante' }}</strong>
+            <small>{{ autenticacao.usuario()?.perfil ?? 'Navegando pelo catálogo' }}</small>
+          </span>
+        </div>
+        <a routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">
+          Início
+        </a>
+        <a routerLink="/doacoes" routerLinkActive="ativo">Catálogo de doações</a>
+        @if (autenticacao.usuario()) {
+          <a routerLink="/notificacoes" routerLinkActive="ativo">Notificações</a>
+          @if (autenticacao.usuario()?.perfil === 'ADMIN') {
+            <a routerLink="/administracao/painel">Área administrativa</a>
+          }
+          <button class="acao-menu" type="button" (click)="sair()">Encerrar sessão</button>
+        } @else {
+          <a routerLink="/entrar" routerLinkActive="ativo">Entrar</a>
+          <a routerLink="/cadastro" routerLinkActive="ativo">Criar conta</a>
+        }
+      </nav>
+    </details>
+  </header>
+</div>
+@if (mensagemErro()) {
+  <p class="erro-layout" role="alert">{{ mensagemErro() }}</p>
+}
+
+<main class="conteudo">
+  <router-outlet />
+</main>
+
+<footer class="faixa-rodape">
+  <div class="rodape">
+    <section class="rodape-sobre" aria-label="Sobre o NexoDoa">
+      <app-marca />
+      <p>
+        Conexões empresariais por meio de doações. Aproximamos empresas doadoras
+        e receptoras para reaproveitar produtos com responsabilidade.
+      </p>
+      <p class="aviso-plataforma">
+        <span aria-hidden="true">i</span>
+        Plataforma intermediadora — sem pagamentos ou logística
+      </p>
+    </section>
+
+    <section class="rodape-coluna">
+      <h2>Plataforma</h2>
+      <a routerLink="/doacoes">Catálogo de doações</a>
+      <a routerLink="/publicar">Publicar doação</a>
+      <a routerLink="/minhas-doacoes">Minhas doações</a>
+      <a routerLink="/painel">Meu painel</a>
+    </section>
+
+    <section class="rodape-coluna">
+      <h2>Minha conta</h2>
+      <a routerLink="/entrar">Entrar</a>
+      <a routerLink="/cadastro">Criar conta</a>
+      <a routerLink="/recuperar-acesso">Recuperar acesso</a>
+      <a routerLink="/notificacoes">Notificações</a>
+    </section>
+
+    <section class="rodape-coluna">
+      <h2>Como funciona</h2>
+      <span>Publicar e receber</span>
+      <span>Cadastro de empresa</span>
+      <a routerLink="/administracao/painel">Área administrativa</a>
+      <p>
+        Empresas doam e recebem. O contato é direto entre as partes, por
+        WhatsApp.
+      </p>
+    </section>
+
+    <div class="rodape-base">
+      <span>© 2026 NexoDoa. Todos os direitos reservados.</span>
+      <span>Marketplace B2B de doações empresariais.</span>
+    </div>
+  </div>
+</footer>

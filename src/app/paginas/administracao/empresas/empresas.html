@@ -1,0 +1,49 @@
+<section class="pagina-administrativa">
+  <header class="cabecalho-pagina">
+    <div>
+      <h1>Empresas</h1>
+      <p>Consulte as contas e suspenda ou reative o acesso.</p>
+    </div>
+  </header>
+
+  <form class="campo-busca" (submit)="$event.preventDefault(); carregar()">
+    <label class="campo">
+      <span>Buscar por empresa, CNPJ ou cidade</span>
+      <input name="busca" [(ngModel)]="busca" maxlength="100" />
+    </label>
+    <button class="botao botao-contorno" type="submit">Buscar</button>
+  </form>
+
+  @if (erro) {
+    <p role="alert">{{ erro }}</p>
+  }
+  @if (carregando) {
+    <p role="status">Carregando empresas…</p>
+  } @else if (empresas.length === 0) {
+    <p role="status">Nenhuma empresa encontrada.</p>
+  } @else {
+    <div class="tabela-contorno">
+      <table class="tabela-administrativa">
+        <thead>
+          <tr><th>Empresa</th><th>CNPJ</th><th>Cidade</th><th>E-mail</th><th>Situação</th><th>Ações</th></tr>
+        </thead>
+        <tbody>
+          @for (empresa of empresas; track empresa.id) {
+            <tr>
+              <td>{{ empresa.razaoSocial }}</td>
+              <td>{{ empresa.cnpj }}</td>
+              <td>{{ empresa.cidade }}/{{ empresa.estado }}</td>
+              <td>{{ empresa.user.email }}</td>
+              <td>{{ empresa.ativa ? 'Ativa' : 'Suspensa' }}</td>
+              <td>
+                <button class="botao botao-tabela" type="button" (click)="alternarAtividade(empresa)">
+                  {{ empresa.ativa ? 'Suspender' : 'Reativar' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

@@ -1,0 +1,121 @@
+<section class="painel-empresa">
+  <header class="cabecalho-pagina">
+    <div>
+      <h1>Meu painel</h1>
+      <p>Resumo atualizado das suas publicações e oportunidades.</p>
+    </div>
+    <div class="acoes">
+      <a class="botao botao-destaque" routerLink="/publicar">Publicar doação</a>
+      <a class="botao botao-contorno" routerLink="/doacoes">Ver catálogo</a>
+    </div>
+  </header>
+
+  @if (erro) {
+    <p role="alert">{{ erro }}</p>
+  }
+  @if (carregando) {
+    <p role="status">Carregando painel…</p>
+  } @else {
+    <div class="grade-metricas">
+      @for (metrica of metricas; track metrica.rotulo) {
+        <article class="cartao-metrica">
+          <span class="icone-metrica" aria-hidden="true">▰</span>
+          <strong>{{ metrica.valor }}</strong>
+          <span>{{ metrica.rotulo }}</span>
+        </article>
+      }
+    </div>
+
+    <div class="grade-painel">
+      <section class="cartao-painel">
+        <header class="cabecalho-cartao">
+          <h2>Minhas doações</h2>
+          <a routerLink="/minhas-doacoes">Gerenciar</a>
+        </header>
+        @if (doacoes.length === 0) {
+          <p>Você ainda não publicou doações.</p>
+        } @else {
+          @for (doacao of doacoes; track doacao.id) {
+            <div class="resumo-doacao">
+              <strong>{{ doacao.titulo }}</strong>
+              <span>{{ doacao.quantidade }}</span>
+              <span class="etiqueta-situacao">{{ rotuloSituacao(doacao.situacao) }}</span>
+            </div>
+          }
+        }
+      </section>
+
+      @if (autenticacao.usuario()?.perfil === 'EMPRESA') {
+        <section class="cartao-painel">
+          <header class="cabecalho-cartao">
+            <h2>Interesses da empresa</h2>
+            <a routerLink="/doacoes">Ver catálogo ({{ oportunidades }})</a>
+          </header>
+          @if (categorias.length === 0) {
+            <p>Não há categorias ativas para selecionar.</p>
+          } @else {
+            <div class="lista-interesses">
+              @for (categoria of categorias; track categoria.id) {
+                <label>
+                  <input
+                    type="checkbox"
+                    [checked]="interessesIds.has(categoria.id)"
+                    (change)="alternarInteresse(categoria.id, $event)"
+                  />
+                  {{ categoria.nome }}
+                </label>
+              }
+            </div>
+            <button class="botao botao-contorno" type="button" [disabled]="salvandoInteresses" (click)="salvarInteresses()">
+              {{ salvandoInteresses ? 'Salvando…' : 'Salvar interesses' }}
+            </button>
+            @if (mensagemInteresses) {
+              <p role="status">{{ mensagemInteresses }}</p>
+            }
+          }
+        </section>
+        @if (empresa) {
+          <section class="cartao-painel">
+            <header class="cabecalho-cartao">
+              <h2>Dados da empresa</h2>
+              @if (!editandoEmpresa) {
+                <button class="botao botao-contorno" type="button" (click)="editandoEmpresa = true">Editar dados</button>
+              }
+            </header>
+            @if (editandoEmpresa) {
+              <form [formGroup]="formularioEmpresa" (ngSubmit)="salvarEmpresa()">
+                <label class="campo"><span>Razão social</span><input formControlName="razaoSocial" maxlength="160" /></label>
+                <label class="campo"><span>CNPJ (14 dígitos)</span><input formControlName="cnpj" maxlength="18" /></label>
+                <label class="campo"><span>Responsável</span><input formControlName="responsavel" maxlength="120" /></label>
+                <label class="campo"><span>Endereço</span><input formControlName="endereco" maxlength="200" /></label>
+                <label class="campo"><span>Cidade</span><input formControlName="cidade" maxlength="80" /></label>
+                <label class="campo"><span>Estado (UF)</span><input formControlName="estado" maxlength="2" /></label>
+                <button class="botao botao-destaque" type="submit" [disabled]="salvandoEmpresa">
+                  {{ salvandoEmpresa ? 'Salvando…' : 'Salvar dados' }}
+                </button>
+                <button class="botao botao-contorno" type="button" (click)="editandoEmpresa = false">Cancelar</button>
+              </form>
+            } @else {
+              <dl>
+                <div><dt>Razão social</dt><dd>{{ empresa.razaoSocial }}</dd></div>
+                <div><dt>CNPJ</dt><dd>{{ empresa.cnpj }}</dd></div>
+                <div><dt>Responsável</dt><dd>{{ empresa.responsavel }}</dd></div>
+                <div><dt>Endereço</dt><dd>{{ empresa.endereco }}, {{ empresa.cidade }}/{{ empresa.estado }}</dd></div>
+              </dl>
+            }
+            @if (mensagemEmpresa) {
+              <p role="status">{{ mensagemEmpresa }}</p>
+            }
+          </section>
+        }
+      } @else {
+        <section class="cartao-painel">
+          <header class="cabecalho-cartao">
+            <h2>Como receber doações</h2>
+          </header>
+          <p>Pessoas físicas podem publicar doações, mas o recebimento é destinado a empresas.</p>
+        </section>
+      }
+    </div>
+  }
+</section>

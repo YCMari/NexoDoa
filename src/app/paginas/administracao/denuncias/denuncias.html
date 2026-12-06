@@ -1,0 +1,45 @@
+<section class="pagina-administrativa">
+  <header class="cabecalho-pagina">
+    <div>
+      <h1>Denúncias</h1>
+      <p>Analise e atualize a situação das denúncias recebidas.</p>
+    </div>
+  </header>
+
+  @if (erro) {
+    <p role="alert">{{ erro }}</p>
+  }
+  @if (carregando) {
+    <p role="status">Carregando denúncias…</p>
+  } @else if (denuncias.length === 0) {
+    <p role="status">Não há denúncias registradas.</p>
+  } @else {
+    <div class="tabela-contorno">
+      <table class="tabela-administrativa">
+        <thead>
+          <tr><th>Motivo</th><th>Publicação</th><th>Autor</th><th>Situação</th></tr>
+        </thead>
+        <tbody>
+          @for (denuncia of denuncias; track denuncia.id) {
+            <tr>
+              <td>
+                <strong>{{ denuncia.motivo }}</strong>
+                @if (denuncia.descricao) { <p>{{ denuncia.descricao }}</p> }
+              </td>
+              <td>{{ denuncia.donation.titulo }}</td>
+              <td>{{ denuncia.autor.nome }} · {{ denuncia.autor.email }}</td>
+              <td>
+                <select [value]="denuncia.situacao" (change)="atualizar(denuncia, $event)">
+                  <option value="ABERTA">Aberta</option>
+                  <option value="EM_ANALISE">Em análise</option>
+                  <option value="RESOLVIDA">Resolvida</option>
+                  <option value="REJEITADA">Rejeitada</option>
+                </select>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

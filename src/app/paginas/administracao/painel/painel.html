@@ -1,0 +1,57 @@
+<section class="pagina-administrativa">
+  <header class="cabecalho-pagina">
+    <div>
+      <h1>Visão geral</h1>
+      <p>Indicadores carregados da API NexoDoa.</p>
+    </div>
+  </header>
+
+  @if (erro) {
+    <p role="alert">{{ erro }}</p>
+  }
+  @if (carregando) {
+    <p role="status">Carregando indicadores…</p>
+  } @else if (!erro) {
+    <div class="grade-metricas grade-metricas-administrativas">
+      @for (metrica of metricas; track metrica.rotulo) {
+        <article class="cartao-metrica">
+          <span class="icone-metrica" aria-hidden="true">{{ metrica.icone }}</span>
+          <strong>{{ metrica.valor }}</strong>
+          <span>{{ metrica.rotulo }}</span>
+        </article>
+      }
+    </div>
+
+    <div class="grade-resumo-administrativo">
+      <section class="cartao-painel">
+        <h2>Doações por situação</h2>
+        <div class="grafico-barras" aria-label="Quantidade de doações por situação">
+          @for (barra of situacoesDoacoes; track barra.nome) {
+            <div class="coluna-grafico">
+              <div class="area-barra">
+                <span class="barra-grafico" [style.height.%]="barra.altura"></span>
+              </div>
+              <small>{{ barra.nome }} ({{ barra.quantidade }})</small>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="cartao-painel">
+        <h2>Registros recentes</h2>
+        @if (historico.length === 0) {
+          <p>Não há denúncias nem tentativas de notificação registradas.</p>
+        } @else {
+          <ul class="lista-historico">
+            @for (acao of historico; track acao.texto + acao.data) {
+              <li>
+                <strong>{{ acao.texto }}</strong>
+                <small>{{ acao.data | date:'dd/MM/yyyy HH:mm' }}</small>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  }
+</section>

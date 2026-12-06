@@ -1,0 +1,91 @@
+<section class="pagina-catalogo">
+  <header class="cabecalho-pagina">
+    <div>
+      <h1>Minhas doações</h1>
+      <p>Consulte e gerencie suas publicações.</p>
+    </div>
+    <a class="botao botao-destaque" routerLink="/publicar">Publicar doação</a>
+  </header>
+
+  @if (erro) {
+    <p role="alert">{{ erro }}</p>
+    <button class="botao botao-contorno" type="button" (click)="carregar()">Tentar novamente</button>
+  }
+  @if (carregando) {
+    <p role="status">Carregando suas doações…</p>
+  } @else if (doacoes.length === 0) {
+    <p role="status">Você ainda não publicou doações.</p>
+  } @else {
+    <div class="lista-minhas-doacoes">
+      @for (doacao of doacoes; track doacao.id) {
+        <article class="item-minha-doacao">
+          <div class="miniatura-doacao" aria-hidden="true">▰</div>
+          <div class="dados-minha-doacao">
+            <div class="etiquetas-doacao">
+              <span class="etiqueta-categoria">{{ doacao.categoria.nome }}</span>
+              <span class="etiqueta-situacao">{{ rotuloSituacao(doacao.situacao) }}</span>
+            </div>
+            <h2>{{ doacao.titulo }}</h2>
+            <p>{{ doacao.quantidade }} · {{ doacao.cidade }}/{{ doacao.estado }} · {{ doacao.publicadaEm | date:'dd/MM/yyyy' }}</p>
+            @if (
+              doacao.imagens.length > 0 &&
+              (doacao.situacao === 'DISPONIVEL' || doacao.situacao === 'EM_NEGOCIACAO')
+            ) {
+              <div class="galeria-minhas-doacoes">
+                @for (imagem of doacao.imagens; track imagem.id) {
+                  <figure>
+                    <img [src]="catalogo.urlImagem(imagem.url)" [alt]="'Imagem de ' + doacao.titulo" loading="lazy" />
+                    @if (doacao.situacao === 'DISPONIVEL' || doacao.situacao === 'EM_NEGOCIACAO') {
+                      <button
+                        class="botao botao-tabela botao-contorno"
+                        type="button"
+                        [disabled]="imagemRemovendoId === imagem.id"
+                        (click)="removerImagem(doacao, imagem.id)"
+                      >
+                        {{ imagemRemovendoId === imagem.id ? 'Removendo…' : 'Remover imagem' }}
+                      </button>
+                    }
+                  </figure>
+                }
+              </div>
+            }
+            @if (editandoId === doacao.id) {
+              <form [formGroup]="formularioEdicao" (ngSubmit)="salvarEdicao(doacao.id)">
+                <label class="campo">
+                  <span>Nome do produto</span>
+                  <input formControlName="titulo" maxlength="120" />
+                </label>
+                <label class="campo">
+                  <span>Descrição</span>
+                  <textarea formControlName="descricao" rows="3" maxlength="2000"></textarea>
+                </label>
+                <label class="campo">
+                  <span>Quantidade</span>
+                  <input formControlName="quantidade" maxlength="100" />
+                </label>
+                <button class="botao botao-destaque" type="submit" [disabled]="salvando">
+                  {{ salvando ? 'Salvando…' : 'Salvar alterações' }}
+                </button>
+                <button class="botao botao-contorno" type="button" (click)="editandoId = null">Cancelar edição</button>
+              </form>
+            }
+          </div>
+          <div class="acoes-item">
+            @if (doacao.situacao === 'DISPONIVEL' || doacao.situacao === 'EM_NEGOCIACAO') {
+              @if (editandoId !== doacao.id) {
+                <button class="botao botao-contorno" type="button" (click)="iniciarEdicao(doacao)">Editar</button>
+              }
+              @if (doacao.situacao === 'DISPONIVEL') {
+                <button class="botao botao-contorno" type="button" (click)="mudarSituacao(doacao.id, 'EM_NEGOCIACAO')">Em negociação</button>
+              } @else {
+                <button class="botao botao-contorno" type="button" (click)="mudarSituacao(doacao.id, 'DISPONIVEL')">Disponibilizar</button>
+              }
+              <button class="botao botao-contorno" type="button" (click)="mudarSituacao(doacao.id, 'CONCLUIDA')">Concluir</button>
+              <button class="botao botao-contorno" type="button" (click)="cancelar(doacao.id)">Cancelar doação</button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

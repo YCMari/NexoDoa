@@ -1,0 +1,58 @@
+<section class="pagina-administrativa">
+  <header class="cabecalho-pagina">
+    <div>
+      <h1>Categorias</h1>
+      <p>Gerencie as categorias de classificação das doações.</p>
+    </div>
+    <button class="botao botao-destaque" type="button" (click)="novaCategoria()">Adicionar categoria</button>
+  </header>
+
+  @if (erro) {
+    <p role="alert">{{ erro }}</p>
+  }
+  @if (mostrandoFormulario) {
+    <form class="cartao-formulario" [formGroup]="formularioCategoria" (ngSubmit)="salvar()">
+      <label class="campo">
+        <span>Nome</span>
+        <input formControlName="nome" maxlength="80" />
+      </label>
+      <label class="campo">
+        <span>Descrição</span>
+        <input formControlName="descricao" maxlength="300" />
+      </label>
+      <button class="botao botao-destaque" type="submit" [disabled]="salvando">
+        {{ salvando ? 'Salvando…' : 'Salvar categoria' }}
+      </button>
+      <button class="botao botao-contorno" type="button" (click)="mostrandoFormulario = false">Cancelar</button>
+    </form>
+  }
+
+  @if (carregando) {
+    <p role="status">Carregando categorias…</p>
+  } @else if (categorias.length === 0) {
+    <p role="status">Ainda não há categorias cadastradas.</p>
+  } @else {
+    <div class="tabela-contorno">
+      <table class="tabela-administrativa">
+        <thead>
+          <tr><th>Categoria</th><th>Doações</th><th>Situação</th><th>Ações</th></tr>
+        </thead>
+        <tbody>
+          @for (categoria of categorias; track categoria.id) {
+            <tr>
+              <td>{{ categoria.nome }}</td>
+              <td>{{ categoria._count.doacoes }}</td>
+              <td>{{ categoria.ativa ? 'Ativa' : 'Inativa' }}</td>
+              <td>
+                <button class="botao botao-tabela botao-contorno" type="button" (click)="editar(categoria)">Editar</button>
+                <button class="botao botao-tabela" type="button" (click)="alternarAtividade(categoria)">
+                  {{ categoria.ativa ? 'Desativar' : 'Reativar' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

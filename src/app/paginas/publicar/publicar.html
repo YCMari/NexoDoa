@@ -1,0 +1,98 @@
+<section class="formulario-publicacao">
+  <a class="voltar-link" routerLink="/doacoes">← Voltar ao catálogo</a>
+  <form class="cartao-formulario" [formGroup]="formularioDoacao" (ngSubmit)="publicar()">
+    <p class="sobretitulo">Nova doação</p>
+    <h1>Publicar produto para doação</h1>
+    <p class="descricao-formulario">
+      Descreva o produto, a quantidade e seu estado de conservação. A negociação é
+      feita diretamente entre as partes.
+    </p>
+
+    <div class="grade-formulario">
+      <label class="campo campo-largo">
+        <span>Nome do produto</span>
+        <input formControlName="titulo" type="text" maxlength="120" placeholder="Ex.: Excedente de arroz e feijão" />
+      </label>
+      <label class="campo campo-largo">
+        <span>Descrição</span>
+        <textarea formControlName="descricao" rows="4" maxlength="2000" placeholder="Detalhe o estado, a origem e as condições do produto."></textarea>
+      </label>
+      <label class="campo">
+        <span>Categoria</span>
+        <select formControlName="categoriaId">
+          <option value="">Selecione uma categoria</option>
+          @for (categoria of categorias; track categoria.id) {
+            <option [value]="categoria.id">{{ categoria.nome }}</option>
+          }
+        </select>
+      </label>
+      <label class="campo">
+        <span>Estado de conservação</span>
+        <select formControlName="conservacao">
+          <option value="NOVO">Novo</option>
+          <option value="USADO">Usado</option>
+        </select>
+      </label>
+      <label class="campo">
+        <span>Quantidade</span>
+        <input formControlName="quantidade" type="text" maxlength="80" placeholder="Ex.: 120" />
+      </label>
+      <label class="campo">
+        <span>Unidade de medida</span>
+        <select formControlName="unidade">
+          <option value="unidades">Unidades</option>
+          <option value="kg">Quilogramas</option>
+          <option value="caixas">Caixas</option>
+        </select>
+      </label>
+      <label class="campo">
+        <span>Cidade</span>
+        <input formControlName="cidade" type="text" maxlength="80" placeholder="Ex.: Recife" />
+      </label>
+      <label class="campo">
+        <span>Estado (UF)</span>
+        <input formControlName="estado" type="text" maxlength="2" placeholder="PE" />
+      </label>
+      <label class="campo">
+        <span>Disponível até (opcional)</span>
+        <input formControlName="expiraEm" type="date" />
+      </label>
+      <label class="campo campo-largo">
+        <span>Imagens (opcional, até 5 MB cada)</span>
+        <input type="file" accept="image/jpeg,image/png,image/webp" multiple (change)="selecionarArquivos($event)" />
+      </label>
+    </div>
+
+    @if (carregandoCategorias) {
+      <p role="status">Carregando categorias…</p>
+    } @else if (categorias.length === 0) {
+      <p role="status">Não há categorias ativas para publicar uma doação.</p>
+    }
+    <p>O contato será feito pelo telefone cadastrado na sua conta.</p>
+    @if (erro) {
+      <p role="alert">{{ erro }}</p>
+    }
+    @if (mensagem) {
+      <p role="status">{{ mensagem }}</p>
+    }
+
+    <div class="acoes-formulario">
+      <button
+        class="botao botao-destaque"
+        type="submit"
+        [disabled]="enviando || carregandoCategorias || categorias.length === 0 || (doacaoCriada && arquivos.length === 0)"
+      >
+        @if (enviando) {
+          Enviando…
+        } @else if (doacaoCriada && arquivos.length > 0) {
+          Enviar fotos pendentes
+        } @else if (doacaoCriada) {
+          Publicada
+        } @else {
+          Publicar doação
+        }
+      </button>
+      <a class="botao botao-contorno" routerLink="/minhas-doacoes">Minhas doações</a>
+    </div>
+  </form>
+</section>

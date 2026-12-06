@@ -1,0 +1,26 @@
+<section class="pagina-administrativa pagina-perfil">
+  @if (autenticacao.usuario(); as usuario) {
+    <article class="cartao-painel">
+      <header class="cabecalho-perfil">
+        <span class="avatar-visitante avatar-administrativo" aria-hidden="true">
+          {{ usuario.nome.charAt(0).toUpperCase() }}
+        </span>
+        <div>
+          <h1>{{ usuario.nome }}</h1>
+          <p>Administrador</p>
+        </div>
+      </header>
+
+      <div class="etiquetas-doacao">
+        <span class="etiqueta-categoria">Conta administrativa</span>
+      </div>
+
+      <div class="grade-dados-perfil">
+        <div><span>E-mail</span><strong>{{ usuario.email }}</strong></div>
+        <div><span>Telefone</span><strong>{{ usuario.telefone }}</strong></div>
+      </div>
+    </article>
+  } @else {
+    <p role="alert">Não foi possível carregar os dados da sessão.</p>
+  }
+</section>

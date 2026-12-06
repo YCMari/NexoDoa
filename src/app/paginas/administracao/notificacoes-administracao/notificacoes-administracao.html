@@ -1,0 +1,40 @@
+<section class="pagina-administrativa">
+  <header class="cabecalho-pagina">
+    <div>
+      <h1>Notificações</h1>
+      <p>Histórico de tentativas reais de e-mail para empresas interessadas.</p>
+    </div>
+  </header>
+
+  @if (erro) {
+    <p role="alert">{{ erro }}</p>
+  }
+  @if (carregando) {
+    <p role="status">Carregando histórico…</p>
+  } @else if (avisos.length === 0) {
+    <p role="status">Ainda não há tentativas de notificação registradas.</p>
+  } @else {
+    <div class="tabela-contorno">
+      <table class="tabela-administrativa">
+        <thead>
+          <tr><th>Empresa</th><th>Destinatário</th><th>Doação</th><th>Tentativa</th><th>Resultado</th><th>Data</th></tr>
+        </thead>
+        <tbody>
+          @for (aviso of avisos; track aviso.id) {
+            <tr>
+              <td>{{ aviso.company.razaoSocial }}</td>
+              <td>{{ aviso.destinatarioEmail }}</td>
+              <td>{{ aviso.donation.titulo }} · {{ aviso.donation.category.nome }}</td>
+              <td>{{ aviso.tentativa }}</td>
+              <td>
+                {{ aviso.resultado === 'SUCESSO' ? 'Enviado' : aviso.resultado === 'PENDENTE' ? 'Pendente' : 'Falhou' }}
+                @if (aviso.erro) { <small>{{ aviso.erro }}</small> }
+              </td>
+              <td>{{ aviso.criadoEm | date:'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

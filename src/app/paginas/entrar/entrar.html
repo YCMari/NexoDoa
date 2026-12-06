@@ -1,0 +1,88 @@
+<section class="pagina-autenticacao">
+  <div class="autenticacao-introducao">
+    <p class="sobretitulo">Bem-vindo de volta</p>
+    <h1>Entrar no NexoDoa</h1>
+    <p>
+      Acesse com o e-mail e a senha da sua conta. Empresas e pessoas físicas usam
+      o mesmo acesso, com recursos diferentes para cada perfil.
+    </p>
+    <ul class="lista-beneficios">
+      <li>Publique produtos para doação</li>
+      <li>Encontre produtos compatíveis</li>
+      <li>Combine tudo diretamente pelo WhatsApp</li>
+    </ul>
+  </div>
+
+  <form
+    class="cartao-formulario"
+    [formGroup]="formulario"
+    (ngSubmit)="entrar()"
+    novalidate
+  >
+    <p class="etiqueta-formulario">Acesso</p>
+    <h2>Entrar</h2>
+    <p class="descricao-formulario">Informe o e-mail e a senha da sua conta.</p>
+
+    <label class="campo">
+      <span>E-mail</span>
+      <input
+        type="email"
+        placeholder="voce@empresa.com"
+        autocomplete="email"
+        formControlName="email"
+        [attr.aria-invalid]="
+          formulario.controls.email.invalid &&
+          (formulario.controls.email.touched || tentouEnviar())
+            ? 'true'
+            : null
+        "
+      />
+      @if (
+        (formulario.controls.email.touched || tentouEnviar()) &&
+        formulario.controls.email.hasError('required')
+      ) {
+        <small class="erro-validacao" role="alert">Informe seu e-mail.</small>
+      } @else if (
+        (formulario.controls.email.touched || tentouEnviar()) &&
+        formulario.controls.email.hasError('email')
+      ) {
+        <small class="erro-validacao" role="alert">Informe um e-mail válido.</small>
+      }
+    </label>
+    <label class="campo">
+      <span>Senha</span>
+      <input
+        type="password"
+        placeholder="Sua senha"
+        autocomplete="current-password"
+        formControlName="senha"
+        [attr.aria-invalid]="
+          formulario.controls.senha.invalid &&
+          (formulario.controls.senha.touched || tentouEnviar())
+            ? 'true'
+            : null
+        "
+      />
+      @if (
+        (formulario.controls.senha.touched || tentouEnviar()) &&
+        formulario.controls.senha.hasError('required')
+      ) {
+        <small class="erro-validacao" role="alert">Informe sua senha.</small>
+      }
+    </label>
+
+    <button class="botao botao-destaque botao-largo" type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Entrando...' : 'Entrar' }}
+    </button>
+    @if (mensagem()) {
+      <p class="aviso-formulario" role="status">{{ mensagem() }}</p>
+    }
+    <a class="link-centralizado" routerLink="/recuperar-acesso">Esqueci minha senha</a>
+
+    <div class="caixa-secundaria">
+      <span>Ainda não tem conta?</span>
+      <a class="botao botao-claro botao-largo" routerLink="/cadastro">Criar conta</a>
+    </div>
+
+  </form>
+</section>

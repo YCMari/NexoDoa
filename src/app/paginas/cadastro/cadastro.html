@@ -1,0 +1,237 @@
+<section class="pagina-autenticacao">
+  <div class="autenticacao-introducao">
+    <p class="sobretitulo">Junte-se à plataforma</p>
+    <h1>Crie sua conta NexoDoa</h1>
+    <p>
+      Cadastre-se para publicar produtos para doação ou encontrar itens
+      disponíveis. O acesso é gratuito.
+    </p>
+    <ul class="lista-beneficios">
+      <li>Cadastro gratuito</li>
+      <li>Empresas doam e recebem</li>
+      <li>Publique produtos para doação</li>
+      <li>Receba avisos por categoria de interesse</li>
+      <li>Contato direto pelo WhatsApp</li>
+    </ul>
+  </div>
+
+  <form
+    class="cartao-formulario formulario-cadastro"
+    [formGroup]="formulario"
+    (ngSubmit)="cadastrar()"
+    novalidate
+  >
+    <label class="rotulo-seletor">Tipo de conta</label>
+    <div class="seletor-tipo" role="group" aria-label="Tipo de conta">
+      <button
+        type="button"
+        [class.selecionado]="tipoCadastro() === 'empresa'"
+        [attr.aria-pressed]="tipoCadastro() === 'empresa'"
+        (click)="selecionarTipo('empresa')"
+      >
+        Empresa
+      </button>
+      <button
+        type="button"
+        [class.selecionado]="tipoCadastro() === 'pessoa'"
+        [attr.aria-pressed]="tipoCadastro() === 'pessoa'"
+        (click)="selecionarTipo('pessoa')"
+      >
+        Pessoa física
+      </button>
+    </div>
+
+    @if (tipoCadastro() === 'pessoa') {
+      <p class="aviso-formulario">
+        Pessoas físicas podem publicar produtos para doação, mas não podem
+        receber produtos.
+      </p>
+    }
+
+    <div class="grade-formulario">
+      @if (tipoCadastro() === 'empresa') {
+        <label class="campo campo-largo">
+          <span>Razão social</span>
+          <input
+            type="text"
+            placeholder="Ex.: Indústria Vale Verde Ltda."
+            autocomplete="organization"
+            formControlName="razaoSocial"
+            [attr.aria-invalid]="mensagemErro(formulario.controls.razaoSocial) ? 'true' : null"
+          />
+          @if (mensagemErro(formulario.controls.razaoSocial); as erro) {
+            <small class="erro-validacao" role="alert">{{ erro }}</small>
+          }
+        </label>
+        <label class="campo">
+          <span>CNPJ</span>
+          <input
+            type="text"
+            placeholder="00.000.000/0000-00"
+            inputmode="numeric"
+            formControlName="cnpj"
+            [attr.aria-invalid]="mensagemErro(formulario.controls.cnpj) ? 'true' : null"
+          />
+          @if (mensagemErro(formulario.controls.cnpj); as erro) {
+            <small class="erro-validacao" role="alert">{{ erro }}</small>
+          }
+        </label>
+        <label class="campo">
+          <span>Responsável</span>
+          <input
+            type="text"
+            placeholder="Nome do responsável"
+            autocomplete="name"
+            formControlName="responsavel"
+            [attr.aria-invalid]="mensagemErro(formulario.controls.responsavel) ? 'true' : null"
+          />
+          @if (mensagemErro(formulario.controls.responsavel); as erro) {
+            <small class="erro-validacao" role="alert">{{ erro }}</small>
+          }
+        </label>
+      } @else {
+        <label class="campo campo-largo">
+          <span>Nome completo</span>
+          <input
+            type="text"
+            placeholder="Seu nome completo"
+            autocomplete="name"
+            formControlName="nomeCompleto"
+            [attr.aria-invalid]="mensagemErro(formulario.controls.nomeCompleto) ? 'true' : null"
+          />
+          @if (mensagemErro(formulario.controls.nomeCompleto); as erro) {
+            <small class="erro-validacao" role="alert">{{ erro }}</small>
+          }
+        </label>
+      }
+
+      <label class="campo">
+        <span>E-mail</span>
+        <input
+          type="email"
+          placeholder="voce@exemplo.com"
+          autocomplete="email"
+          formControlName="email"
+          [attr.aria-invalid]="mensagemErro(formulario.controls.email) ? 'true' : null"
+        />
+        @if (mensagemErro(formulario.controls.email); as erro) {
+          <small class="erro-validacao" role="alert">{{ erro }}</small>
+        }
+      </label>
+      <label class="campo">
+        <span>Telefone</span>
+        <input
+          type="tel"
+          placeholder="(00) 90000-0000"
+          autocomplete="tel"
+          formControlName="telefone"
+          [attr.aria-invalid]="mensagemErro(formulario.controls.telefone) ? 'true' : null"
+        />
+        @if (mensagemErro(formulario.controls.telefone); as erro) {
+          <small class="erro-validacao" role="alert">{{ erro }}</small>
+        }
+      </label>
+
+      @if (tipoCadastro() === 'empresa') {
+        <label class="campo campo-largo">
+          <span>Endereço</span>
+          <input
+            type="text"
+            placeholder="Rua, número, bairro"
+            autocomplete="street-address"
+            formControlName="endereco"
+            [attr.aria-invalid]="mensagemErro(formulario.controls.endereco) ? 'true' : null"
+          />
+          @if (mensagemErro(formulario.controls.endereco); as erro) {
+            <small class="erro-validacao" role="alert">{{ erro }}</small>
+          }
+        </label>
+        <label class="campo">
+          <span>Cidade</span>
+          <input
+            type="text"
+            placeholder="Ex.: Recife"
+            autocomplete="address-level2"
+            formControlName="cidade"
+            [attr.aria-invalid]="mensagemErro(formulario.controls.cidade) ? 'true' : null"
+          />
+          @if (mensagemErro(formulario.controls.cidade); as erro) {
+            <small class="erro-validacao" role="alert">{{ erro }}</small>
+          }
+        </label>
+        <label class="campo">
+          <span>Estado (UF)</span>
+          <input
+            type="text"
+            placeholder="PE"
+            maxlength="2"
+            autocomplete="address-level1"
+            formControlName="estado"
+            [attr.aria-invalid]="mensagemErro(formulario.controls.estado) ? 'true' : null"
+          />
+          @if (mensagemErro(formulario.controls.estado); as erro) {
+            <small class="erro-validacao" role="alert">{{ erro }}</small>
+          }
+        </label>
+      }
+
+      <label class="campo">
+        <span>Senha</span>
+        <input
+          type="password"
+          placeholder="Mínimo 8 caracteres"
+          autocomplete="new-password"
+          formControlName="senha"
+          [attr.aria-invalid]="mensagemErro(formulario.controls.senha) ? 'true' : null"
+        />
+        @if (mensagemErro(formulario.controls.senha); as erro) {
+          <small class="erro-validacao" role="alert">{{ erro }}</small>
+        }
+      </label>
+      <label class="campo">
+        <span>Confirmar senha</span>
+        <input
+          type="password"
+          placeholder="Repita a senha"
+          autocomplete="new-password"
+          formControlName="confirmarSenha"
+          [attr.aria-invalid]="
+            formulario.controls.confirmarSenha.invalid &&
+            (formulario.controls.confirmarSenha.touched || tentouEnviar())
+              ? 'true'
+              : null
+          "
+        />
+        @if (mensagemErro(formulario.controls.confirmarSenha); as erro) {
+          <small class="erro-validacao" role="alert">{{ erro }}</small>
+        } @else if (
+          (formulario.controls.confirmarSenha.touched || tentouEnviar()) &&
+          formulario.hasError('senhasDiferentes')
+        ) {
+          <small class="erro-validacao" role="alert">As senhas precisam ser iguais.</small>
+        }
+      </label>
+    </div>
+
+    <label class="check-termos">
+      <input
+        type="checkbox"
+        formControlName="aceitouTermos"
+        [attr.aria-invalid]="mensagemErro(formulario.controls.aceitouTermos) ? 'true' : null"
+      />
+      <span>Declaro que as informações são verdadeiras e aceito os termos de uso da plataforma.</span>
+    </label>
+    @if (mensagemErro(formulario.controls.aceitouTermos); as erro) {
+      <small class="erro-validacao" role="alert">{{ erro }}</small>
+    }
+    <button class="botao botao-destaque botao-largo" type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Criando conta...' : 'Criar ' + (tipoCadastro() === 'empresa' ? 'conta da empresa' : 'minha conta') }}
+    </button>
+    @if (mensagem()) {
+      <p class="aviso-formulario" role="status">{{ mensagem() }}</p>
+    }
+    <p class="texto-login">
+      Já tem uma conta? <a routerLink="/entrar">Entrar</a>
+    </p>
+  </form>
+</section>

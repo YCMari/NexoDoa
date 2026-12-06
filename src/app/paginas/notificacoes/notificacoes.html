@@ -1,0 +1,39 @@
+<section class="pagina-notificacoes">
+  <header class="cabecalho-pagina">
+    <div>
+      <h1>Notificações</h1>
+      <p>Histórico de tentativas de aviso para os interesses da empresa.</p>
+    </div>
+  </header>
+
+  @if (erro) {
+    <p role="alert">{{ erro }}</p>
+  }
+  @if (carregando) {
+    <p role="status">Carregando notificações…</p>
+  } @else if (avisos.length === 0) {
+    <p role="status">Ainda não há notificações registradas.</p>
+  } @else {
+    <div class="painel-notificacoes">
+      @for (aviso of avisos; track aviso.id) {
+        <article class="item-notificacao">
+          <span class="icone-notificacao" aria-hidden="true">
+            {{ aviso.resultado === 'SUCESSO' ? '✓' : '!' }}
+          </span>
+          <div>
+            <h2>{{ aviso.donation.titulo }}</h2>
+            <p>{{ aviso.donation.category.nome }} · {{ aviso.donation.cidade }}/{{ aviso.donation.estado }}</p>
+            <p>
+              Tentativa {{ aviso.tentativa }}:
+              {{ aviso.resultado === 'SUCESSO' ? 'e-mail enviado' : aviso.resultado === 'PENDENTE' ? 'aguardando confirmação do envio' : 'falha no envio' }}
+            </p>
+            @if (aviso.erro) {
+              <p role="alert">{{ aviso.erro }}</p>
+            }
+            <small>{{ aviso.criadoEm | date:'dd/MM/yyyy HH:mm' }}</small>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>
